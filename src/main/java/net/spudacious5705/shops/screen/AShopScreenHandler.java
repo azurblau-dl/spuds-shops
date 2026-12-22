@@ -1,7 +1,7 @@
 package net.spudacious5705.shops.screen;
 
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -104,14 +104,14 @@ public abstract class AShopScreenHandler extends AbstractContainerMenu {
 
         @Override
         public @NotNull Optional<ItemStack> tryRemove(int pCount, int pDecrement, @NotNull Player pPlayer) {
-            if(this.hasItem())attemptTrade(this.getSlotIndex(), pPlayer);
+            if(this.hasItem())attemptTrade(this.getContainerSlot(), pPlayer);
             return Optional.empty();
         }
 
         @NotNull
         @Override
         public ItemStack safeTake(int pCount, int pDecrement, @NotNull Player pPlayer) {
-            if(this.hasItem())attemptTrade(this.getSlotIndex(), pPlayer);
+            if(this.hasItem())attemptTrade(this.getContainerSlot(), pPlayer);
             return ItemStack.EMPTY;
         }
 
@@ -263,7 +263,7 @@ public abstract class AShopScreenHandler extends AbstractContainerMenu {
         return newStack;
     }
 
-    abstract public ResourceLocation getBackgroundTexture();
+    abstract public Identifier getBackgroundTexture();
 
     @Override
     public boolean stillValid(@NotNull Player player) {

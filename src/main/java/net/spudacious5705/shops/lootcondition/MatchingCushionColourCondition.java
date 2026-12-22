@@ -8,6 +8,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
+
 import net.spudacious5705.shops.block.entity.AngledShopEntity;
 import org.jetbrains.annotations.NotNull;
 
@@ -20,12 +21,12 @@ public record MatchingCushionColourCondition(String expectedColourName) implemen
 
     @Override
     public @NotNull LootItemConditionType getType() {
-        return ModLootConditions.MATCHES_ENUM;
+        return ModLootConditions.MATCHES_COLOUR;
     }
 
     @Override
     public boolean test(LootContext lootContext) {
-        BlockEntity blockEntity = lootContext.getParam(LootContextParams.BLOCK_ENTITY);
+        BlockEntity blockEntity = lootContext.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (blockEntity instanceof AngledShopEntity shop) {
             return shop.getCushionColour().matchesString(expectedColourName);
         }
